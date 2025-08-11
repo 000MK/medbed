@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: .25px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #b3b3b3;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        stroke-width: .5px;
+      }
+    </style>
+  </defs>
+  <g id="CUSTOM_IMMERSION">
+    <g id="ZONES">
+      <line class="cls-1" x1="198.53" y1="336.85" x2="198.53" y2="58.65"/>
+      <line class="cls-1" x1="401.1" y1="336.85" x2="401.1" y2="58.65"/>
+      <path class="cls-2" d="M508.35,336.85l-477.64.13c-8.21,0-14.87-6.66-14.87-14.87l-.13-192.69c0-8.21,6.66-14.87,14.87-14.87l462.77-.13c8.21,0,14.87,6.66,14.87,14.87l.13,207.55Z"/>
+      <line class="cls-1" x1="330.99" y1="336.85" x2="330.99" y2="58.65"/>
+    </g>
+  </g>
+</svg>

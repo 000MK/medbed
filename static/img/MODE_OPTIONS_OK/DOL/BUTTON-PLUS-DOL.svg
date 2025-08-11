@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #b3b3b3;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        stroke-width: .5px;
+      }
+    </style>
+  </defs>
+  <g id="BUTTON-DOL-ACTIVE">
+    <g id="Layer_82">
+      <g>
+        <path class="cls-2" d="M563.35,66.01v27.85h-23.33c-6.72,0-12.17-5.45-12.17-12.17v-15.67h35.5Z"/>
+        <g>
+          <line class="cls-1" x1="545.61" y1="74.02" x2="545.61" y2="85.82"/>
+          <line class="cls-1" x1="539.7" y1="79.91" x2="551.5" y2="79.91"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

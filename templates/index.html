@@ -1,0 +1,2060 @@
+{% extends "base.html" %} {% block title %} Status {% block style%}
+<style>
+  body {
+    background-image: url("{{ url_for('static', filename='img/BASICS_OK/BACKGROUND.svg') }}");
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+    user-select: none;
+  }
+
+  .upper_icon {
+    width: 100%;
+    max-width: 90%;
+    height: 10vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: normal;
+    gap: 50px;
+    margin: -0.5% auto 0 auto;
+    cursor: pointer;
+  }
+
+  .upper_icon img {
+    max-width: calc(25% - 10px);
+    display: flex;
+    justify-content: flex-start;
+    transform: scale(1);
+  }
+
+  .mmHg_container {
+    display: flex;
+    align-items: center; /* 垂直置中 */
+    justify-content: flex-start;
+    gap: 15px;
+    margin-left: 80%;
+    margin-top: 7%;
+  }
+
+  .text_mmHg {
+    display: flex;
+    align-items: flex-end; /* 讓 mmHg 和數字對齊 */
+  }
+  /* 第一個 00 */
+  #mmHg_value_text {
+    height: 4%;
+    position: absolute;
+    left: 13%;
+    top: 14%;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+  }
+  /* 第一個 Hg */
+  .text_mmHg img {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 17%;
+    top: 16%;
+    z-index: 10;
+  }
+
+  /* immersion反白時 00 */
+  .immersion_value {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 37%;
+    top: 15%;
+  }
+  /* immersion反白時 mmHg */
+  .immersion_mmHg {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 41.5%;
+    top: 17%;
+  }
+  /* immersion反白時 + */
+  .immersion_plus {
+    width: 4%;
+    height: 1%;
+    position: absolute;
+    left: 37.5%;
+    top: 20%;
+    z-index: 10;
+  }
+  /* immersion反白時 - */
+  .immersion_minus {
+    width: 4%;
+    height: 1%;
+    position: absolute;
+    left: 41.5%;
+    top: 20%;
+    z-index: 10;
+  }
+  /* torso 00 */
+  #value_torso {
+    position: absolute;
+    left: 13%;
+    top: 14%;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* torso + */
+  .plus_torso {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 12.5%;
+    top: 20%;
+  }
+
+  /* torso - */
+  .minus_torso {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 16.5%;
+    top: 20%;
+  }
+
+  /* pelvis + */
+  .plus_pelvis {
+    width: 4%;
+    height: 1%;
+    position: absolute;
+    left: 37.5%;
+    top: 20%;
+  }
+
+  /* pelvis - */
+  .minus_pelvis {
+    width: 4%;
+    height: 1%;
+    position: absolute;
+    left: 41.5%;
+    top: 20%;
+  }
+
+  /* pelvis 00 */
+  #value_pelvis {
+    position: absolute;
+    left: 37.5%;
+    top: 13.5%;
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* pelvis mmhg */
+  .text_pelvis {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 41.5%;
+    top: 17%;
+  }
+
+  /* leg 00 */
+  #value_legs {
+    position: absolute;
+    left: 53.5%;
+    top: 13.5%;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* leg mmhg */
+  .text_legs {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 57.5%;
+    top: 17%;
+  }
+
+  /* legs + */
+  .plus_legs {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 53.5%;
+    top: 20%;
+  }
+
+  /* legs - */
+  .minus_legs {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 57.5%;
+    top: 20%;
+  }
+
+  /* heel 00 */
+  #value_heel {
+    position: absolute;
+    left: 66.5%;
+    top: 13.5%;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* heel mmHg */
+  .text_heel {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 70.5%;
+    top: 17%;
+  }
+
+  /* heel + */
+  .plus_heel {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 66.5%;
+    top: 20%;
+  }
+
+  /* heel - */
+  .minus_heel {
+    width: 4%;
+    height: 4%;
+    position: absolute;
+    left: 70.5%;
+    top: 20%;
+  }
+
+  /* 點擊dol時出現 */
+  .dol_white {
+    width: 12%;
+    height: 4%;
+    position: absolute;
+    right: 6.5%;
+    top: 0%;
+  }
+
+  .dol_time {
+    width: 10%;
+    height: 4%;
+    position: absolute;
+    right: 7.5%;
+    top: 12%;
+  }
+
+  .dol_h {
+    width: 1.2%;
+    height: 4%;
+    position: absolute;
+    right: 13.8%;
+    top: 13%;
+  }
+
+  .dol_plus {
+    width: 6%;
+    height: 4%;
+    position: absolute;
+    left: 81.5%;
+    top: 18%;
+  }
+
+  .dol_minus {
+    width: 6%;
+    height: 4%;
+    position: absolute;
+    left: 87.5%;
+    top: 18%;
+  }
+
+  .dol_start {
+    width: 12%;
+    height: 4%;
+    position: absolute;
+    left: 81.5%;
+    top: 27%;
+  }
+
+  .reposition {
+    width: 8%;
+    height: 4%;
+    position: absolute;
+    left: 85%;
+    top: 40%;
+  }
+
+  #reposition_time {
+    position: absolute;
+    left: 84.5%;
+    top: 42.5%;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #reposition_time_text1 {
+    position: absolute;
+    left: 89.5%;
+    top: 42.5%;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #reposition_time_text2 {
+    position: absolute;
+    left: 90.5%;
+    top: 42.5%;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+  }
+
+  .reposition_h {
+    width: 1.2%;
+    height: 4%;
+    position: absolute;
+    left: 88%;
+    top: 44%;
+  }
+
+  .reposition_start {
+    width: 10%;
+    height: 4%;
+    position: absolute;
+    left: 84%;
+    top: 50%;
+  }
+
+  .main_bed_container {
+    background-image: url("{{ url_for('static', filename='img/ZONES_OK/ZONE-MOB.svg') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 70vh;
+    width: 97%;
+    background-position: 90% 80%;
+  }
+  .main_bed_container img {
+    width: 80%;
+    transform: scale(1.2);
+    object-fit: contain;
+    position: absolute;
+  }
+  /* 00.0 */
+  #body_ball_15 {
+    position: absolute;
+    top: 29.5%;
+    left: 15%;
+    width: 4%;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+  }
+
+  /* bar */
+  .cyl_group {
+    position: absolute;
+    top: 10%;
+    left: 3.5%;
+    width: 80%;
+    z-index: -1;
+  }
+
+  /* 00.00 */
+  #body_ball_1 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_2 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_3 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_4 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_5 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_6 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #body_ball_7 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_8 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_9 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_10 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_11 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #body_ball_12 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* 圈區 */
+  .body_ball_value_group img {
+    position: absolute;
+    width: 24%;
+    top: 41%;
+    left: 35%;
+  }
+
+  #pod1 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 32.8%;
+    z-index: 10;
+  }
+
+  #pod2 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 37.5%;
+    z-index: 10;
+  }
+  #pod3{
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 42.4%;
+    z-index: 10;
+  }
+  #pod4{
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 47.2%;
+    z-index: 10;
+  }
+  #pod5 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 51.9%;
+    z-index: 10;
+  }
+  #pod6 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 56.7%;
+    z-index: 10;
+  }
+  #pod7 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 32.8%;
+    z-index: 10;
+  }
+  #pod8 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 37.5%;
+    z-index: 10;
+  }
+  #pod9 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 42.3%;
+    z-index: 10;
+  }
+  #pod10 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 47.2%;
+    z-index: 10;
+  }
+  #pod11 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 51.8%;
+    z-index: 10;
+  }
+  #pod12 {
+    width: 4%;
+    height: 17%;
+    position: absolute;
+    top: 58.5%;
+    left: 56.7%;
+    z-index: 10;
+  }
+
+  /* 00.0 */
+  #body_ball_13 {
+    position: absolute;
+    width: 2.8%;
+    top: 37%;
+    right: 28.5%;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+  }
+  /* 圈圈 */
+  .feet_ball_value_group {
+    position: absolute;
+    width: 90%;
+    top: 5%;
+    right: 6%;
+    z-index: -1;
+  }
+
+  .full_body {
+    background-image: url("{{ url_for('static', filename='img/BASICS_OK/BODY.svg') }}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 70vh;
+    width: 100%;
+    background-position: 50% 80%;
+    z-index: -999;
+  }
+
+  .cavity {
+    position: absolute;
+    width: 16.8%;
+    height: 10%;
+    right: 38%;
+    bottom: 5%;
+  }
+  .cavity img {
+    position: absolute;
+    width: 80%;
+  }
+
+  .heel_float {
+    position: absolute;
+    width: 16.8%;
+    height: 10%;
+    right: 19%;
+    bottom: 5%;
+  }
+
+  .heel_float img {
+    position: absolute;
+    width: 84%;
+  }
+
+  .logo {
+    height: 5%;
+  }
+  .logo img {
+    height: 5%;
+    position: absolute;
+    bottom: 5%;
+    right: 40%;
+  }
+  .lock {
+    position: absolute;
+    right: 10%;
+    bottom: 8%;
+    height: 5%;
+    width: 5%;
+    z-index: 10;
+  }
+  .lock img {
+    position: absolute;
+    height: 120%;
+  }
+
+  #immersion_value_text {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    left: 37.5%;
+    top: 13.5%;
+  }
+
+  #immersion_ball_1 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_2 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_3 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_4 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_5 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_6 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_7 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_8 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_9 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_10 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_11 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+  #immersion_ball_12 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #immersion_ball_value_text {
+    position: absolute;
+    width: 2.8%;
+    top: 37%;
+    right: 28.5%;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_1 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_2 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_3 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_4 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_5 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_6 {
+    position: absolute;
+    width: 5%;
+    top: 32%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_7 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 32.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_8 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 37.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_9 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 42.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_10 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 47.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_11 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 52.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_12 {
+    position: absolute;
+    width: 5%;
+    bottom: 18%;
+    left: 57.5%;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  #custom_immersion_ball_value_text {
+    position: absolute;
+    width: 2.8%;
+    top: 37%;
+    right: 28.5%;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* 0 */
+  #dol_time_text {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    right: 15%;
+    top: 11%;
+  }
+  /* : */
+  #dol_time_text1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    right: 12%;
+    top: 10.8%;
+  }
+  /* 00 */
+  #dol_time_text2 {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    right: 8%;
+    top: 11%;
+  }
+
+  .cell1 {
+    width: 5%;
+    height: 15%;
+    position: absolute;
+    top: 39%;
+    left: 32.2%;
+    z-index: 2;
+  }
+
+  .cell2 {
+    width: 5%;
+    height: 15%;
+    position: absolute;
+    top: 39%;
+    left: 37%;
+    z-index: 2;
+  }
+
+  .cell3 {
+    width: 5%;
+    height: 15%;
+    position: absolute;
+    top: 39%;
+    left: 42%;
+    z-index: 2;
+  }
+
+  .cell4 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 47%;
+    z-index: 2;
+  }
+
+  .cell5 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 51.9%;
+    z-index: 2;
+  }
+
+  .cell6 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 39%;
+    left: 56.7%;
+    z-index: 2;
+  }
+
+  .cell7 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 32.1%;
+    z-index: 2;
+  }
+
+  .cell8 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 37.1%;
+    z-index: 2;
+  }
+
+  .cell9 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 42.1%;
+    z-index: 2;
+  }
+
+  .cell10 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 47.1%;
+    z-index: 2;
+  }
+
+  .cell11 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 52.1%;
+    z-index: 2;
+  }
+
+  .cell12 {
+    width: 5%;
+    height: 17%;
+    position: absolute;
+    top: 58%;
+    left: 57%;
+    z-index: 2;
+  }
+  .mute_button {
+    position: absolute;
+    width: 10%;
+    height: 10%;
+    right: 6%;
+    bottom: 32%;
+  }
+
+  .mute_low_pressure {
+    position: absolute;
+    width: 10%;
+    height: 10%;
+    right: 6%;
+    bottom: 25.5%;
+  }
+
+  .mask{
+    background-color: #EBEBEB;
+    width: 1280px;
+    height: 800px;  /* 修改這 */
+    opacity: 0.1;
+    position: absolute;
+    top: 0.7%;  /* 修改這 */
+    right: 0.05%;  /* 修改這 */
+    z-index: 2;
+  }
+
+ 
+  #DOL_ACTIVE{
+    position: absolute;
+    transform: scale(0.5);
+    right: 0.5%;
+    top: -5%;
+    z-index: 1;
+  }
+
+  #mute_select{
+    position: absolute;
+    right: 7%;
+    bottom: 22%;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  #pod13{
+    position: absolute;
+    right: 21.8%;
+    top: 43%;
+    border: solid 2px white;
+    width: 15%;
+    height: 32%;
+  }
+
+  #pod14{
+    position: absolute;
+    left: 5.3%;
+    top: 36%;
+    border: solid 2px white;
+    width: 25%;
+    height: 44%;
+  }
+
+  .immersion_head{
+    position: absolute;
+    left: 5.3%;
+    top: 36%;
+    border: solid 2px white;
+    width: 25%;
+    height: 44%;
+  }
+  .immersion_body{
+    position: absolute;
+    left: 32%;
+    top: 37%;
+    border: solid 2px white;
+    width: 30%;
+    height: 40%;
+    z-index: 3;
+  }
+  .immersion_feet{
+    position: absolute;
+    right: 21.8%;
+    top: 43%;
+    border: solid 2px white;
+    width: 15%;
+    height: 32%;
+  }
+  /*
+        .color_button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 150px;
+            position: absolute;
+            top: 35%;
+            right: 8%;
+            color: aliceblue;
+            margin: 10px;
+            gap: 10px;
+        }
+        
+        button {
+            display: block;
+            width: 120px;
+            height: 40px; 
+            border: 2px solid #ffffff;
+            margin-bottom: 15px;
+            background-color: rgb(174, 194, 234);
+            border-radius: 20px; 
+            padding: 10px; 
+            text-align: center; 
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: rgb(73, 89, 162); 
+            transform: scale(1.05); 
+        }
+        */
+</style>
+{% endblock %} {% block content %}
+
+<div class="container">
+  <div class="upper_icon">
+    <img
+      id="mobility"
+      class = "mode-btn"
+      src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/MOBILITY/item/BUTTON-MOB-ACTIVE.svg') }}"
+      alt=""
+    />
+    <img
+      id="immersion"
+      class = "mode-btn"
+      src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/IMMERSION/item/BUTTON-IMM.svg') }}"
+      alt=""
+    />
+    <img
+      id="custom_immersion"
+      class = "mode-btn"
+      src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/CUSTOM_IMMERSION/item/BUTTON-CUSTIMM.svg') }}"
+      alt=""
+    />
+    <img
+      id="DOL"
+      class = "mode-btn"
+      src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/BUTTON-DOL.svg') }}"
+      alt=""
+    />
+    <img
+      id="DOL_ACTIVE"
+      src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/DO-L_ACTIVE.svg') }}"
+      alt=""
+    />
+  </div>
+
+  <div class="mmHg_container">
+    <!-- Mobility反白時 -->
+    <span id="mmHg_value_text">75</span>
+    <div class="mmHg_value">
+      <img
+        id="mmHg_value"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_MOBILITY_OK/item/SETTING-MOB.svg') }}"
+        alt="00"
+      />
+    </div>
+    <div class="text_mmHg">
+      <img
+        id="text_mmHg"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_MOBILITY_OK/item/MMGH-MOB.svg') }}"
+        alt="mmHg"
+      />
+    </div>
+
+    <!-- immersion反白時 -->
+    <span id="immersion_value_text">N/A</span>
+    <div class="immersion_mmHg">
+      <img
+        id="immersion_mmHg"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_IMMERSION_OK/item/MMGH-IMM.svg') }}"
+        alt=""
+      />
+    </div>
+    <div class="immersion_plus">
+      <img
+        id="immersion_plus"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_IMMERSION_OK/item/PLUS-BUTTON-IMM.svg') }}"
+        alt=""
+      />
+    </div>
+    <div class="immersion_minus">
+      <img
+        id="immersion_minus"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_IMMERSION_OK/item/MINUS-BUTTON-IMM.svg') }}"
+        alt=""
+      />
+    </div>
+    <div class="immersion_head" id="immersion_head"></div>
+
+    <div class="immersion_body" id="immersion_body"></div>
+    
+    <div class="immersion_feet" id="immersion_feet"></div>
+
+    <!-- custom_immersion反白時出現 -->
+    <span id="value_torso">N/A</span>
+    <div class="plus_torso">
+      <img
+        id="plus_torso"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/PLUS-BUTTON-CUSTIMM-TORSO.svg') }}"
+        alt="+"
+      />
+    </div>
+    <div class="minus_torso">
+      <img
+        id="minus_torso"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MINUS-BUTTON-CUSTIMM-TORSO.svg') }}"
+        alt="-"
+      />
+    </div>
+
+    <span id="value_pelvis">N/A</span>
+    <div class="text_pelvis">
+      <img
+        id="text_pelvis"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MMGH-CUSTIMM-PELVIS.svg') }}"
+        alt=""
+      />
+    </div>
+    <div class="plus_pelvis">
+      <img
+        id="plus_pelvis"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/PLUS-BUTTON-CUSTIMM-PELVIS.svg') }}"
+        alt="mmHg"
+      />
+    </div>
+    <div class="minus_pelvis">
+      <img
+        id="minus_pelvis"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MINUS-BUTTON-CUSTIMM-PELVIS.svg') }}"
+        alt="mmHg"
+      />
+    </div>
+
+    <span id="value_legs">N/A</span>
+    <div class="text_legs">
+      <img
+        id="text_legs"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MMGH-CUSTIMM-LEGS.svg') }}"
+        alt="mmHg"
+      />
+    </div>
+    <div class="plus_legs">
+      <img
+        id="plus_legs"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/PLUS-BUTTON-CUSTIMM-LEGS.svg') }}"
+        alt="+"
+      />
+    </div>
+    <div class="minus_legs">
+      <img
+        id="minus_legs"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MINUS-BUTTON-CUSTIMM-LEGS.svg') }}"
+        alt="-"
+      />
+    </div>
+
+    <span id="value_heel">N/A</span>
+    <div class="text_heel">
+      <img
+        id="text_heel"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MMGH-CUSTIMM-HEEL.svg') }}"
+        alt="mmHg"
+      />
+    </div>
+    <div class="plus_heel">
+      <img
+        id="plus_heel"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/PLUS-BUTTON-CUSTIMM-HEEL.svg') }}"
+        alt="+"
+      />
+    </div>
+    <div class="minus_heel">
+      <img
+        id="minus_heel"
+        src="{{ url_for('static', filename='img/PRESSURE_CONTROLS_CUSTOM_IMMERSION_OK/item/MINUS-BUTTON-CUSTIMM-HEEL.svg') }}"
+        alt="-"
+      />
+    </div>
+    <!-- 倒數計時 -->
+    <div class="dol_white">
+      <img
+        id="dol_white"
+        src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/BUTTON-DOL-ACTIVE.svg') }}"
+        alt=""
+      />
+    </div>
+    <!-- <div class="dol_time"> <img id="dol_time" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/item/TIME-DOL.svg') }}" alt="0:00"> </div> -->
+
+    <span id="dol_time_text">00</span>
+    <span id="dol_time_text1">: </span>
+    <span id="dol_time_text2">00</span>
+
+    <div class="dol_h">
+      <img
+        id="dol_h"
+        src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/H-DOL.svg') }}"
+        alt="h"
+      />
+    </div>
+    <div class="dol_plus">
+      <img
+        id="dol_plus"
+        src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/BUTTON-PLUS-DOL.svg') }}"
+        alt="+"
+      />
+    </div>
+    <div class="dol_minus">
+      <img
+        id="dol_minus"
+        src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/BUTTON-MINUS-DOL.svg') }}"
+        alt="-"
+      />
+    </div>
+    <div class="dol_start">
+      <img
+        id="dol_start"
+        src="{{ url_for('static', filename='img/MODE_OPTIONS_OK/DOL/item/BUTTON-START-DOL.svg') }}"
+        alt="start"
+      />
+    </div>
+
+    <div class="reposition">
+      <img
+        id="reposition"
+        src="{{ url_for('static', filename='img/TIMER_FUNCTION_OK/item/REPOSITION.svg') }}"
+        alt=""
+      />
+    </div>
+    <span id="reposition_time">02</span>
+    <span id="reposition_time_text1">: </span>
+    <span id="reposition_time_text2">00</span>
+    <div class="reposition_h">
+      <img
+        id="reposition_h"
+        src="{{ url_for('static', filename='img/TIMER_FUNCTION_OK/item/H-REPO.svg') }}"
+        alt=""
+      />
+    </div>
+    <div class="reposition_start">
+      <img
+        id="reposition_start"
+        src="{{ url_for('static', filename='img/TIMER_FUNCTION_OK/item/BUTTON-START-REPO.svg') }}"
+        alt=""
+      />
+    </div>
+  </div>
+
+  <div class="main_bed_container" id="main_bed_container">
+    <!-- head -->
+    <div class="head_part">
+      <div class="has-border" id="pod14"></div>
+      <span id="body_ball_15">N/A</span>
+      <div class="cyl_group">
+        <svg
+          id="cyl_svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 615 384.38"
+        >
+          <g id="CELLS-BLANK">
+            <g>
+              <rect
+                class="cls-1"
+                x="149.41"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="124.06"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="98.71"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="73.37"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="48.02"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="22.67"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+              <rect
+                class="cls-1"
+                x="174.76"
+                y="130.96"
+                width="22.13"
+                height="199.38"
+                rx="10.89"
+                ry="10.89"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <!-- body -->
+    <div class="body_part">
+      <span id="body_ball_1">N/A</span>
+      <span id="body_ball_2">N/A</span>
+      <span id="body_ball_3">N/A</span>
+      <span id="body_ball_4">N/A</span>
+      <span id="body_ball_5">N/A</span>
+      <span id="body_ball_6">N/A</span>
+      <span id="body_ball_7">N/A</span>
+      <span id="body_ball_8">N/A</span>
+      <span id="body_ball_9">N/A</span>
+      <span id="body_ball_10">N/A</span>
+      <span id="body_ball_11">N/A</span>
+      <span id="body_ball_12">N/A</span>
+
+      <span id="immersion_ball_1">10.0</span>
+      <span id="immersion_ball_2">20.0</span>
+      <span id="immersion_ball_3">30.0</span>
+      <span id="immersion_ball_4">40.0</span>
+      <span id="immersion_ball_5">50.0</span>
+      <span id="immersion_ball_6">60.0</span>
+      <span id="immersion_ball_7">70.0</span>
+      <span id="immersion_ball_8">80.0</span>
+      <span id="immersion_ball_9">25.0</span>
+      <span id="immersion_ball_10">46.0</span>
+      <span id="immersion_ball_11">58.0</span>
+      <span id="immersion_ball_12">15.0</span>
+
+      <span id="custom_immersion_ball_1">26.0</span>
+      <span id="custom_immersion_ball_2">35.0</span>
+      <span id="custom_immersion_ball_3">15.0</span>
+      <span id="custom_immersion_ball_4">5.0</span>
+      <span id="custom_immersion_ball_5">51.0</span>
+      <span id="custom_immersion_ball_6">57.0</span>
+      <span id="custom_immersion_ball_7">76.0</span>
+      <span id="custom_immersion_ball_8">43.0</span>
+      <span id="custom_immersion_ball_9">25.0</span>
+      <span id="custom_immersion_ball_10">16.0</span>
+      <span id="custom_immersion_ball_11">55.0</span>
+      <span id="custom_immersion_ball_12">34.0</span>
+    </div>
+    <div class="body_pod">
+      <div class="has-border">
+        <img
+          id="pod1"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD1.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod2"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD2.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod3"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD3.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod4"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD4.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod5"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD5.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod6"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD6.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod7"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD7.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod8"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD8.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod9"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD9.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod10"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD10.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod11"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD11.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="has-border">
+        <img
+          id="pod12"
+          src="{{ url_for('static', filename='img/PODS_OK/item/POD12.svg') }}"
+          alt=""
+        />
+      </div>
+      <div class="cell">
+        <div class="cell_B">
+          <div class="cell1">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell2">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell3">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell4">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell7">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell8">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell9">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell10">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="cell_C">
+          <div class="cell5">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell6">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cell11">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="cell12">
+            <svg
+              class="cell-svg"
+              viewBox="0 0 35.6 79.8"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <circle cx="6.1" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="6.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="19.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="33.1" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="46.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="6.1" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="21.7" cy="60.2" r="6.1" fill="#FFFFFF" />
+                <circle cx="13.9" cy="73.7" r="6.1" fill="#FFFFFF" />
+                <circle cx="29.5" cy="73.7" r="6.1" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- feet -->
+    <div class="feet_part">
+      <div class="has-border" id="pod13"></div>
+      <span id="body_ball_13">N/A</span>
+      <span id="immersion_ball_value_text">30.0</span>
+      <span id="custom_immersion_ball_value_text">10.0</span>
+      <div class="feet_ball_value_group">
+        <svg
+          id="WORKING_round_3"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 615 384.38"
+        >
+          <g id="CELLS-BLANK">
+            <g>
+              <circle class="cls-1" cx="495.19" cy="281.26" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="281.26" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="289.06" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="273.47" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="281.26" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="289.06" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="273.47" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="281.26" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="289.06" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="273.47" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="265.68" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="250.09" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="265.68" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="250.09" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="257.89" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="242.3" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="265.68" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="250.09" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="257.89" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="242.3" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="265.68" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="250.09" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="257.89" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="242.3" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="234.51" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="218.92" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="234.51" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="218.92" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="226.72" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="211.13" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="234.51" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="218.92" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="226.72" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="211.13" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="234.51" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="218.92" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="226.72" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="211.13" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="203.34" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="187.75" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="203.34" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="187.75" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="195.55" r="6.13" />
+              <circle class="cls-1" cx="427.68" cy="179.96" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="203.34" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="187.75" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="195.55" r="6.13" />
+              <circle class="cls-1" cx="454.69" cy="179.96" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="203.34" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="187.75" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="195.55" r="6.13" />
+              <circle class="cls-1" cx="481.7" cy="179.96" r="6.13" />
+              <circle class="cls-1" cx="495.19" cy="172.17" r="6.13" />
+              <circle class="cls-1" cx="414.14" cy="172.17" r="6.13" />
+              <circle class="cls-1" cx="441.14" cy="172.17" r="6.13" />
+              <circle class="cls-1" cx="468.15" cy="172.17" r="6.13" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <!-- body -->
+    <div class="full_body"></div>
+    <!-- cavity -->
+    <div class="cavity">
+      <img
+        id="cavity"
+        src="{{ url_for('static', filename='img/CAVITY+HEELFLOAT_FUNCTIONS_OK/CAVITY/item/BUTTON-CAVITY-UNAVAILABLE.svg') }}"
+        alt=""
+      />
+    </div>
+    <!-- heel float -->
+    <div class="heel_float">
+      <img
+        id="heel_float"
+        src="{{ url_for('static', filename='img/CAVITY+HEELFLOAT_FUNCTIONS_OK/HEELFLOAT/item/BUTTON-HEELFLOAT-UNAVAILABLE.svg') }}"
+        alt=""
+      />
+    </div>
+  </div>
+
+  <!-- 靜音按鈕 -->
+  <div class="mute_button">
+    <img
+      id="mute_button"
+      src="{{ url_for('static', filename='img/MUTE_BUTTON_OK/mute_white.svg') }}"
+      alt=""
+    />
+  </div>
+  <div class="mute_low_pressure">
+    <img
+      id="mute_low_pressure"
+      src="{{ url_for('static', filename='img/MUTE_BUTTON_OK/mute_low_pressure_yellow.svg') }}"
+      alt=""
+    />
+  </div>
+
+  <div class="logo">
+    <img
+      src="{{ url_for('static', filename='img/BASICS_OK/item/LOGO.svg') }}"
+      alt=""
+    />
+  </div>
+  <div class="lock" id="lock" data-locked="false">
+    <img
+      class="lock_icon"
+      src="{{ url_for('static', filename='img/BASICS_OK/item/LOCKED.svg') }}"
+      alt=""
+    />
+  </div>
+  <div class="mask" id="mask"></div>
+  <!-- <select id="mute_select">
+    <option value="1200">20 分鐘</option>
+  </select> -->
+
+  <!-- <div class="color_button" id="button_color">
+            <button type="button" data-color="rgb(231, 1, 1)" id="red">red</button>
+            <button type="button" data-color="rgb(255, 124, 4)" id="black_orange">black_orange</button>
+            <button type="button" data-color="rgb(255, 187, 18)" id="orange">orange</button>
+            <button type="button" data-color="rgb(253, 255, 1)" id="yellow">yellow</button>
+            <button type="button" data-color="rgb(125, 233, 0)" id="light_green">light_green</button>
+            <button type="button" data-color="rgb(0, 191, 1)" id="green">green</button>
+            <button type="button" data-color="rgb(5, 162, 134)" id="black_green">black_green</button>
+            <button type="button" data-color="rgb(0, 121, 240)" id="black_blue">black_blue</button>
+            <button type="button" data-color="rgb(131, 187, 255)" id="light_blue">light_blue</button>
+            <button type="button" data-color="rgb(238, 238, 238)" id="white">white</button>
+        </div> -->
+</div>
+
+{% endblock %} {% block scripts %}
+{% endblock %} {% endblock %}

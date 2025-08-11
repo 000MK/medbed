@@ -1,0 +1,1040 @@
+{% extends "base.html" %} {% block title %} Status  {% block style%}
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='BASICS_OK/BACKGROUND.svg') }}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+    
+        .container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+    
+        .upper_icon {
+            width: 100%;
+            max-width: 90%;
+            height: 10vh;
+            display: flex;
+            justify-content: flex-start; 
+            align-items: normal; 
+            gap: 50px; 
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        
+        .upper_icon img {
+            max-width: calc(25% - 10px); 
+            display: flex;
+            justify-content: flex-start;
+            transform: scale(1);
+        }
+        
+        .mmHg_container {
+            display: flex;
+            align-items: center; /* 垂直置中 */
+            justify-content: flex-start; 
+            gap: 15px;
+            margin-left: 80%;
+            margin-top: 7%;
+        }
+        
+        .mmHg_value,
+        .text_mmHg {
+            display: flex;
+            align-items: flex-end; /* 讓 mmHg 和數字對齊 */
+        }
+        /* 第一個 00 */
+        .mmHg_value img {
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 12.5%;
+            top: 15%;
+        }
+        /* 第一個 Hg */
+        .text_mmHg img{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 17%;
+            top: 16%;
+        }
+
+        /* immersion反白時 00 */
+        .immersion_value{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 37%;
+            top: 15%;
+        }
+        /* immersion反白時 mmHg */
+        .immersion_mmHg{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 41.5%;
+            top: 17%;
+        }
+        /* immersion反白時 + */
+        .immersion_plus{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 37.5%;
+            top: 20%;
+        }
+        /* immersion反白時 - */
+        .immersion_minus{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 41.5%;
+            top: 20%;
+        }
+        /* torso 00 */
+        .value_torso{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 12.5%;
+            top: 15%;
+        }
+
+        /* torso + */
+        .plus_torso{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 12.5%;
+            top: 20%;
+        }
+
+        /* torso - */
+        .minus_torso{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 16.5%;
+            top: 20%;
+        }
+
+        /* pelvis + */
+        .plus_pelvis{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 37.5%;
+            top: 20%;
+        }
+
+        /* pelvis - */
+        .minus_pelvis{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 41.5%;
+            top: 20%;
+        }
+
+        /* pelvis 00 */
+        .value_pelvis{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 37%;
+            top: 15%;
+        }
+
+        /* pelvis mmhg */
+        .text_pelvis{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 41.5%;
+            top: 17%;
+        }
+
+        /* leg 00 */
+        .value_legs{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 53%;
+            top: 15%;
+        }
+
+        /* leg mmhg */
+        .text_legs{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 57.5%;
+            top: 17%;
+        }
+
+        /* legs + */
+        .plus_legs{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 53.5%;
+            top: 20%;
+        }
+
+        /* legs - */
+        .minus_legs{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 57.5%;
+            top: 20%;
+        }
+
+        /* heel 00 */
+        .value_heel{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 66%;
+            top: 15%;
+        }
+
+        /* heel mmHg */
+        .text_heel{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 70.5%;
+            top: 17%;
+        }
+
+        /* heel + */
+        .plus_heel{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 66.5%;
+            top: 20%;
+        }
+
+        /* heel - */
+        .minus_heel{
+            width: 4%; 
+            height: 4%; 
+            position: absolute;
+            left: 70.5%;
+            top: 20%;
+        }
+
+        /* 點擊dol時出現 */
+        .dol_white{
+            width: 12%; 
+            height: 4%; 
+            position: absolute;
+            right: 6.5%;
+            top: 0%;
+        }
+
+        .dol_time{
+            width: 10%; 
+            height: 4%; 
+            position: absolute;
+            right: 7.5%;
+            top: 12%;
+        }
+
+        .dol_h{
+            width: 1.2%; 
+            height: 4%; 
+            position: absolute;
+            right: 13.8%;
+            top: 13%;
+        }
+
+        .dol_plus{
+            width: 6%; 
+            height: 4%; 
+            position: absolute;
+            left: 81.5%;
+            top: 18%;
+        }
+
+        .dol_minus{
+            width: 6%; 
+            height: 4%; 
+            position: absolute;
+            left: 87.5%;
+            top: 18%;
+        }
+
+        .dol_start{
+            width: 12%; 
+            height: 4%; 
+            position: absolute;
+            left: 81.5%;
+            top: 27%;
+        }
+
+        .reposition{
+            width: 8%; 
+            height: 4%; 
+            position: absolute;
+            left: 85%;
+            top: 48%;
+        }
+
+        .reposition_time{
+            width: 10%; 
+            height: 4%; 
+            position: absolute;
+            left: 84%;
+            top: 52%;
+        }
+
+        .reposition_h{
+            width: 1.2%; 
+            height: 4%; 
+            position: absolute;
+            left: 86.5%;
+            top: 53%;
+        }
+
+        .reposition_start{
+            width: 10%; 
+            height: 4%; 
+            position: absolute;
+            left: 84%;
+            top: 58%;
+        }
+
+        .main_bed_container{
+            background-image: url("{{ url_for('static', filename='ZONES_OK/ZONE-MOB.svg') }}");
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            height: 70vh;
+            width: 97%;
+            background-position: 90% 80%;
+        }
+        .main_bed_container img{
+            width: 80%;
+            transform: scale(1.2);
+            object-fit: contain;
+            position: absolute;
+        }
+        /* 00.0 */
+        .cyl_value img{
+            position: absolute;
+            top: 31%;
+            left: 15%;
+            width: 4%;
+        }
+
+        /* bar */
+        .cyl_group img{
+            position: absolute;
+            top: 39%;
+            left: 7%;
+            width: 21%;
+        }
+        /* 00.00 */
+        .body_ball_value img{
+            position: absolute;
+            width: 23.5%;
+            top: 38%;
+            left: 35%;
+        }
+        /* 圈區 */
+        .body_ball_value_group img{
+            position: absolute;
+            width: 24%;
+            top: 41%;
+            left: 35%;
+        }
+
+
+        .pod1 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 32.8%;
+            z-index: 2;
+        }
+        
+        .pod2 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 37.5%;
+            z-index: 2;
+        }
+        .pod3 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 42.4%;
+            z-index: 2;
+        }
+        .pod4 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 47.2%;
+            z-index: 2;
+        }
+        .pod5 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 51.9%;
+            z-index: 2;
+        }
+        .pod6 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 39%;
+            left: 56.7%;
+            z-index: 2;
+        }
+        .pod7 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 32.8%;
+            z-index: 2;
+        }
+        .pod8 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 37.5%;
+            z-index: 2;
+        }
+        .pod9 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 42.3%;
+            z-index: 2;
+        }
+        .pod10 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 47.2%;
+            z-index: 2;
+        }
+        .pod11 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 51.8%;
+            z-index: 2;
+        }
+        .pod12 img{
+            width: 4%;
+            height: 17%;
+            position: absolute;
+            top: 58.5%;
+            left: 56.7%;
+            z-index: 2;
+        }
+        
+
+        /* 00.00 */
+        .feet_ball_value img{
+            position: absolute;
+            width: 2.8%;
+            top: 36.5%;
+            right: 27.5%;
+        }
+        /* 圈圈 */
+        .feet_ball_value_group img{
+            position: absolute;
+            width: 12%;
+            top: 46%;
+            right: 23%;
+        }
+
+        .full_body{
+            background-image: url("{{ url_for('static', filename='BASICS_OK/BODY.svg') }}");
+            background-size: cover; 
+            
+            background-repeat: no-repeat; 
+            height: 70vh;
+            width: 100%;
+            background-position: 50% 80%;
+            z-index: -2;
+        }
+
+        .cavity{
+            position: absolute;
+            width: 16.8%;
+            height: 10%;
+            right: 38%;
+            bottom: 5%;
+        }
+        .cavity img{
+            position: absolute;
+            width: 80%;
+        }
+
+        .heel_float{
+            position: absolute;
+            width: 16.8%;
+            height: 10%;
+            right: 19%;
+            bottom: 5%;
+        }
+
+        .heel_float img{
+            position: absolute;
+            width: 84%;
+        }
+
+        .logo{
+            height: 5%;
+        }
+        .logo img{
+            height: 5%;
+            position: absolute;
+            bottom: 5%;
+            right: 26%;
+        }
+        .lock{
+            position: absolute;
+            right: 10%;
+            bottom: 8%;
+            height: 5%;
+            width: 5%;
+        }
+        .lock img{
+            position: absolute;
+            height: 120%;
+        }
+        
+        #immersion_value_text{
+            font-size: 36px;  
+            font-weight: bold; 
+            color: white;
+            position: absolute;
+            left: 37.5%;
+            top: 13.5%;
+        }
+        /* 0 */
+        #dol_time_text{
+            font-size: 36px; 
+            font-weight: bold;
+            color: white;
+            position: absolute;
+            right: 15%;
+            top: 11%;
+        }
+        /* : */
+        #dol_time_text1{
+            font-size: 36px; 
+            font-weight: bold;
+            color: white;
+            position: absolute;
+            right: 12%;
+            top: 10.8%;
+        }
+        /* 00 */
+        #dol_time_text2{
+            font-size: 36px; 
+            font-weight: bold;
+            color: white;
+            position: absolute;
+            right: 8%;
+            top: 11%;
+        }
+
+        .cell1 img{
+            width: 4%;
+            height: 15%;
+            position: absolute;
+            top: 40%;
+            left: 32.8%;
+        }
+
+        .cell2 img{
+            width: 4%;
+            height: 15%;
+            position: absolute;
+            top: 40%;
+            left: 37.5%;
+        }
+        
+        .cell3 img{
+            width: 4%;
+            height: 15%;
+            position: absolute;
+            top: 40%;
+            left: 42.4%;
+        }
+
+        .cell4{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 40.5%;
+            left: 47.2%;
+        }
+
+        .cell5{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 40.5%;
+            left: 51.9%;
+        }
+
+        .cell6{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 40.5%;
+            left: 56.7%;
+        }
+
+        .cell7{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 32.8%;
+        }
+
+        .cell8{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 37.5%;
+        }
+
+        .cell9{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 42.3%;
+        }
+
+        .cell10{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 47.2%;
+        }
+
+        .cell11{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 51.8%;
+        }
+
+        .cell12{
+            width: 5%;
+            height: 17%;
+            position: absolute;
+            top: 60%;
+            left: 56.7%;
+        }
+
+        .color_button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 150px;
+            position: absolute;
+            top: 35%;
+            right: 8%;
+            color: aliceblue;
+            margin: 10px;
+            gap: 10px;
+        }
+        
+        button {
+            display: block;
+            width: 120px;
+            height: 40px; /* 控制高度來改變橢圓的比例 */
+            border: 2px solid #ffffff;
+            margin-bottom: 15px;
+            background-color: rgb(174, 194, 234);
+            border-radius: 20px; /* 使按鈕變圓角（橢圓形） */
+            padding: 10px; /* 控制文字的內邊距 */
+            text-align: center; /* 確保文字居中 */
+            transition: background-color 0.3s ease; /* 平滑過渡效果 */
+        }
+        
+        button:hover {
+            background-color: rgb(73, 89, 162); /* 懸停時背景顏色 */
+            transform: scale(1.05); /* 略微放大 */
+        }
+        
+    </style>
+    {% endblock %}
+
+    {% block content %}
+    
+    <div class="container">
+        <div class="upper_icon">
+            <img id="mobility" src="{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB-ACTIVE.svg') }}" alt="">
+            <img id="immersion" src="{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM.svg') }}" alt="">
+            <img id="custom_immersion" src="{{ url_for('static', filename='MODE_OPTIONS_OK/CUSTOM IMMERSION/萃取的單獨物件/BUTTON-CUSTIMM.svg') }}" alt="">
+            <img id="DOL" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/BUTTON-DOL.svg') }}" alt="">
+        </div>
+
+        <div class="mmHg_container">
+            <!-- Mobility反白時 -->
+            <div class="mmHg_value"> <img id="mmHg_value" src="{{ url_for('static', filename='PRESSURE CONTROLS - MOBILITY_OK/萃取的單獨物件/SETTING-MOB.svg') }}" alt="00"> </div>
+            <div class="text_mmHg"> <img id="text_mmHg" src="{{ url_for('static', filename='PRESSURE CONTROLS - MOBILITY_OK/萃取的單獨物件/MMGH-MOB.svg') }}" alt="mmHg"> </div>
+            
+            <!-- immersion反白時 -->
+            <!-- <div class="immersion_value"> <img id="immersion_value" src="{{ url_for('static', filename='PRESSURE CONTROLS - IMMERSION_OK/萃取的單獨物件/SETTING-IMM.svg') }}" alt=""> </div> -->
+            <span id="immersion_value_text">00</span>
+            <div class="immersion_mmHg"> <img id="immersion_mmHg" src="{{ url_for('static', filename='PRESSURE CONTROLS - IMMERSION_OK/萃取的單獨物件/MMGH-IMM.svg') }}" alt=""> </div>
+            <div class="immersion_plus"> <img id="immersion_plus" src="{{ url_for('static', filename='PRESSURE CONTROLS - IMMERSION_OK/萃取的單獨物件/PLUS-BUTTON-IMM.svg') }}" alt=""> </div>
+            <div class="immersion_minus"> <img id="immersion_minus" src="{{ url_for('static', filename='PRESSURE CONTROLS - IMMERSION_OK/萃取的單獨物件/MINUS-BUTTON-IMM.svg') }}" alt=""> </div>
+
+
+            <!-- custom_immersion反白時出現 -->
+            <div class="value_torso"> <img id="value_torso" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/SETTING-CUSTIMM-TORSO.svg') }}" alt="00"> </div>
+            <div class="plus_torso"> <img id="plus_torso" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/PLUS-BUTTON-CUSTIMM-TORSO.svg') }}" alt="+"> </div>
+            <div class="minus_torso"> <img id="minus_torso" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MINUS-BUTTON-CUSTIMM-TORSO.svg') }}" alt="-"> </div>
+            
+            <div class="value_pelvis"> <img id="value_pelvis" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/SETTING-CUSTIMM-PELVIS.svg') }}" alt="00"> </div>
+            <div class="text_pelvis"> <img id="text_pelvis" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MMGH-CUSTIMM-PELVIS.svg') }}" alt=""> </div>
+            <div class="plus_pelvis"> <img id="plus_pelvis" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/PLUS-BUTTON-CUSTIMM-PELVIS.svg') }}" alt="mmHg"> </div>
+            <div class="minus_pelvis"> <img id="minus_pelvis" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MINUS-BUTTON-CUSTIMM-PELVIS.svg') }}" alt="mmHg"> </div>
+
+            <div class="value_legs"> <img id="value_legs" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/SETTING-CUSTIMM-LEGS.svg') }}" alt="00"> </div>
+            <div class="text_legs"> <img id="text_legs" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MMGH-CUSTIMM-LEGS.svg') }}" alt="mmHg"> </div>
+            <div class="plus_legs"> <img id="plus_legs" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/PLUS-BUTTON-CUSTIMM-LEGS.svg') }}" alt="+"> </div>
+            <div class="minus_legs"> <img id="minus_legs" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MINUS-BUTTON-CUSTIMM-LEGS.svg') }}" alt="-"> </div>
+
+            <div class="value_heel"> <img id="value_heel" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/SETTING-CUSTIMM-HEEL.svg') }}" alt="00"> </div>
+            <div class="text_heel"> <img id="text_heel" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MMGH-CUSTIMM-HEEL.svg') }}" alt="mmHg"> </div>
+            <div class="plus_heel"> <img id="plus_heel" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/PLUS-BUTTON-CUSTIMM-HEEL.svg') }}" alt="+"> </div>
+            <div class="minus_heel"> <img id="minus_heel" src="{{ url_for('static', filename='PRESSURE CONTROLS - CUSTOM IMMERSION_OK/萃取的單獨物件/MINUS-BUTTON-CUSTIMM-HEEL.svg') }}" alt="-"> </div>
+
+
+            <!-- 倒數計時 -->
+            <div class="dol_white"> <img id="dol_white" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/BUTTON-DOL-ACTIVE.svg') }}" alt=""> </div>
+            <!-- <div class="dol_time"> <img id="dol_time" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/TIME-DOL.svg') }}" alt="0:00"> </div> -->
+            
+            <span id="dol_time_text">00</span>
+            <span id="dol_time_text1">: </span>
+            <span id="dol_time_text2">00</span>
+
+            <div class="dol_h"> <img id="dol_h" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/H-DOL.svg') }}" alt="h"> </div>
+            <div class="dol_plus"> <img id="dol_plus" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/BUTTON-PLUS-DOL.svg') }}" alt="+"> </div>
+            <div class="dol_minus"> <img id="dol_minus" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/BUTTON-MINUS-DOL.svg') }}" alt="-"> </div>
+            <div class="dol_start"> <img id="dol_start" src="{{ url_for('static', filename='MODE_OPTIONS_OK/DOL/萃取的單獨物件/BUTTON-START-DOL.svg') }}" alt="start"> </div>
+
+            <div class="reposition"> <img id="reposition" src="{{ url_for('static', filename='TIMER FUNCTION_OK/萃取的單獨物件/REPOSITION.svg') }}" alt=""> </div>
+            <div class="reposition_time"> <img id="reposition_time" src="{{ url_for('static', filename='TIMER FUNCTION_OK/萃取的單獨物件/TIME-REPO.svg') }}" alt=""> </div>
+            <div class="reposition_h"> <img id="reposition_h" src="{{ url_for('static', filename='TIMER FUNCTION_OK/萃取的單獨物件/H-REPO.svg') }}" alt=""> </div>
+            <div class="reposition_start"> <img id="reposition_start" src="{{ url_for('static', filename='TIMER FUNCTION_OK/萃取的單獨物件/BUTTON-START-REPO.svg') }}" alt=""> </div>
+        </div>
+
+        <div class="main_bed_container" id="main_bed_container">
+            <!-- head -->
+            <div class="head_part">
+                <div class="cyl_value"> <img id="cyl_value" src="{{ url_for('static', filename='SETTINGS - ACTUAL_OK/萃取的單獨物件/SETTINGS -ACTUAL-TORSO.svg') }}" alt="00.0"> </div>
+                <div class="cyl_group"> <img id="cyl_group" src="{{ url_for('static', filename='CELLS_OK/CELLS BLANK/萃取的單獨物件/CELLS-TORSO-BLANK.svg') }}" alt=""> </div>
+            </div>
+            <!-- body -->
+            <div class="body_part">
+                <div class="body_ball_value"> <img id="body_ball_value" src="{{ url_for('static', filename='SETTINGS - ACTUAL_OK/萃取的單獨物件/SETTINGS -ACTUAL-PELVIS+LEGS.svg') }}" alt=""> </div>
+            <div class="body_pod">
+                <div class="pod1"> <img id="pod1" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD1.svg') }}" alt=""> </div>
+                <div class="pod2"> <img id="pod2" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD2.svg') }}" alt=""> </div>
+                <div class="pod3"> <img id="pod3" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD3.svg') }}" alt=""> </div>
+                <div class="pod4"> <img id="pod4" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD4.svg') }}" alt=""> </div>
+                <div class="pod5"> <img id="pod5" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD5.svg') }}" alt=""> </div>
+                <div class="pod6"> <img id="pod6" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD6.svg') }}" alt=""> </div>
+                <div class="pod7"> <img id="pod7" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD7.svg') }}" alt=""> </div>
+                <div class="pod8"> <img id="pod8" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD8.svg') }}" alt=""> </div>
+                <div class="pod9"> <img id="pod9" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD9.svg') }}" alt=""> </div>
+                <div class="pod10"> <img id="pod10" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD10.svg') }}" alt=""> </div>
+                <div class="pod11"> <img id="pod11" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD11.svg') }}" alt=""> </div>
+                <div class="pod12"> <img id="pod12" src="{{ url_for('static', filename='PODS_OK/萃取的單獨物件/POD12.svg') }}" alt=""> </div>
+                <div class="cell1"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell2"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell3"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell4"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell5"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell6"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell7"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell8"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell9"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell10"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell11"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+                <div class="cell12"> <img src="{{ url_for('static', filename='CELL-12PCS.svg') }}" alt=""> </div>
+            </div>
+            <!-- feet -->
+            <div class="feet_part">
+                <div class="feet_ball_value"> <img id="feet_ball_value" src="{{ url_for('static', filename='SETTINGS - ACTUAL_OK/萃取的單獨物件/SETTINGS -ACTUAL-HEEL.svg') }}" alt=""> </div>
+                <div class="feet_ball_value_group"> <img id="feet_ball_value_group" src="{{ url_for('static', filename='CELLS_OK/CELLS BLANK/萃取的單獨物件/CELLS-HEEL-BLANK.svg') }}" alt=""> </div>
+            </div>
+            <!-- body -->
+            <div class="full_body"></div>
+            <!-- cavity -->
+             <div class="cavity"> <img id="cavity" src="{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY-UNAVAILABLE.svg') }}" alt=""> </div>
+            <!-- heel float -->
+              <div class="heel_float"> <img id="heel_float" src="{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT-UNAVAILABLE.svg') }}" alt=""> </div>
+        </div>
+        <div class="logo"> <img src="{{ url_for('static', filename='BASICS_OK/萃取的單獨物件/LOGO.svg') }}" alt=""> </div>
+        <div class="lock" id="lock" data-locked="false"> 
+            <img class="lock_icon" src="{{ url_for('static', filename='BASICS_OK/萃取的單獨物件/LOCKED.svg') }}" alt=""> 
+        </div>
+
+        <div class="color_button">
+            <button type="button" data-color="rgba(231, 1, 1, 0.5)" id="red">red</button>
+            <button type="button" data-color="rgba(255, 124, 4, 0.5)" id="black_orange">black_orange</button>
+            <button type="button" data-color="rgba(255, 187, 18, 0.5)" id="orange">orange</button>
+            <button type="button" data-color="rgba(253, 255, 1, 0.5)" id="yellow">yellow</button>
+            <button type="button" data-color="rgba(125, 233, 0, 0.5)" id="light_green">light_green</button>
+            <button type="button" data-color="rgba(0, 191, 1, 0.5)" id="green">green</button>
+            <button type="button" data-color="rgba(5, 162, 134, 0.5)" id="black_green">black_green</button>
+            <button type="button" data-color="rgba(0, 121, 240, 0.5)" id="black_blue">black_blue</button>
+            <button type="button" data-color="rgba(131, 187, 255, 0.5)" id="light_blue">light_blue</button>
+            <button type="button" data-color="rgba(238, 238, 238, 0.5)" id="white">white</button>
+        </div>
+        
+    </div>
+
+    {% endblock %}
+    
+    {% block scripts %}
+    <script>
+        $(document).ready(function () {
+            $("#lock").click(function () {
+                let locked = $(this).data("locked");
+            
+                $(this).data("locked", !locked);
+            
+                if (locked) {
+                    $(".lock_icon").attr("src", "{{ url_for('static', filename='BASICS_OK/萃取的單獨物件/LOCKED.svg') }}");
+                } else {
+                    $(".lock_icon").attr("src", "{{ url_for('static', filename='BASICS_OK/萃取的單獨物件/UNLOCKED.svg') }}");
+                }
+            });
+
+            let immersionValue = 0;
+        
+            $("#immersion_plus").click(function(){
+                immersionValue += 10;
+                $("#immersion_value_text").text(immersionValue.toString().padStart(2, '0'));
+            });
+            
+            $("#immersion_minus").click(function(){
+                if (immersionValue > 0){
+                    immersionValue -= 10;
+                    $("#immersion_value_text").text(immersionValue.toString().padStart(2, '0'));
+                }
+            });
+
+            let min = 0; // 分鐘
+            let hour = 0; // 小時
+            let timer = null; // 計時器變數
+
+            $("#dol_plus").click(function(){
+                min += 1;
+                if (min > 59) {
+                    hour += 1;
+                    min = 0;
+                }
+                updateDisplay();
+            });
+
+            $("#dol_minus").click(function(){
+                if (min > 0) {
+                    min -= 1;
+                } else if (hour > 0) {
+                    hour -= 1;
+                    min = 59;
+                }
+                updateDisplay();
+            });
+
+            $("#dol_start").click(function(){
+                if (hour === 0 && min === 0) return; // 避免倒數 0:00
+                clearInterval(timer); // 清除舊的計時器
+
+                timer = setInterval(function(){
+                    if (min === 0 && hour === 0) {
+                        clearInterval(timer);
+                        alert("時間到！");
+                    } else {
+                        if (min === 0) {
+                            hour -= 1;
+                            min = 59;
+                        } else {
+                            min -= 1;
+                        }
+                        updateDisplay();
+                    }
+                }, 1000);
+            });
+
+            function updateDisplay() {
+                $("#dol_time_text").text(hour.toString().padStart(2, '0'));
+                $("#dol_time_text2").text(min.toString().padStart(2, '0'));
+            }
+
+            // 預設 mobility 為反白
+            $("#mobility").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB-ACTIVE.svg') }}");
+            $("#immersion").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM.svg') }}");
+
+            // 預設隱藏
+            $("#immersion_value, #immersion_mmHg, #immersion_plus, #immersion_minus, #immersion_value_text").hide();
+            $("#value_torso, #plus_torso, #minus_torso, #value_pelvis, #text_pelvis, #plus_pelvis, #minus_pelvis").hide();
+            $("#value_legs, #text_legs, #plus_legs, #minus_legs, #value_heel, #text_heel, #plus_heel, #minus_heel").hide();
+            $("#dol_white, #dol_time, #dol_h, #dol_plus, #dol_minus, #dol_start ,#dol_time_text, #dol_time_text1, #dol_time_text2").hide();
+            $("#reposition, #reposition_time, #reposition_h, #reposition_start").hide();
+            $("#pod1, #pod2, #pod3, #pod4, #pod5, #pod6, #pod7, #pod8, #pod9, #pod10, #pod11, #pod12").hide();
+
+            // 點擊 mobility
+            /*$("#mobility").click(function () {
+                $("#mobility").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB-ACTIVE.svg') }}");
+                $("#immersion").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM.svg') }}");
+                $("#custom_immersion").attr("src" , "{{ url_for('static', filename='MODE_OPTIONS_OK/CUSTOM IMMERSION/萃取的單獨物件/BUTTON-CUSTIMM.svg') }}")
+                $("#cavity").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY-UNAVAILABLE.svg') }}");
+                $("#heel_float").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT-UNAVAILABLE.svg') }}");
+                $("#main_bed_container").css("background-image", "url('{{ url_for('static', filename='ZONES_OK/ZONE-MOB.svg') }}')");
+
+                $("#cyl_value, #body_ball_value, #feet_ball_value").show();
+                $("#mmHg_value, #text_mmHg").show();
+                
+                $("#pod1, #pod2, #pod3, #pod4, #pod5, #pod6, #pod7, #pod8, #pod9, #pod10, #pod11, #pod12").hide();
+                $("#immersion_value, #immersion_mmHg, #immersion_plus, #immersion_minus, #immersion_value_text").hide();
+                $("#value_torso, #plus_torso, #minus_torso, #value_pelvis, #text_pelvis, #plus_pelvis, #minus_pelvis").hide();
+                $("#value_legs, #text_legs, #plus_legs, #minus_legs, #value_heel, #text_heel, #plus_heel, #minus_heel").hide();
+                $("#dol_white, #dol_time, #dol_h, #dol_plus, #dol_minus, #dol_start ,#dol_time_text, #dol_time_text1, #dol_time_text2").hide();
+                $("#reposition, #reposition_time, #reposition_h, #reposition_start").hide();
+            }); */
+
+            // 點擊 immersion
+            $("#immersion").click(function () {
+                $("#immersion").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM-ACTIVE.svg') }}");
+                $("#mobility").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB.svg') }}");
+                $("#custom_immersion").attr("src" , "{{ url_for('static', filename='MODE_OPTIONS_OK/CUSTOM IMMERSION/萃取的單獨物件/BUTTON-CUSTIMM.svg') }}");
+                $("#cavity").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY.svg') }}");
+                $("#heel_float").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT.svg') }}");
+                $("#main_bed_container").css("background-image", "url('{{ url_for('static', filename='ZONES_OK/ZONE-IMM.svg') }}')");
+
+                $("#immersion_value, #immersion_mmHg, #immersion_plus, #immersion_minus, #immersion_value_text").show();
+                $("#reposition, #reposition_time, #reposition_h, #reposition_start").show();
+
+                $("#pod1, #pod2, #pod3, #pod4, #pod5, #pod6, #pod7, #pod8, #pod9, #pod10, #pod11, #pod12").hide();
+                $("#mmHg_value, #text_mmHg").hide();
+                $("#cyl_value, #body_ball_value, #feet_ball_value").hide()
+                $("#value_torso, #plus_torso, #minus_torso, #value_pelvis, #text_pelvis, #plus_pelvis, #minus_pelvis").hide();
+                $("#value_legs, #text_legs, #plus_legs, #minus_legs, #value_heel, #text_heel, #plus_heel, #minus_heel").hide();
+                $("#dol_white, #dol_time, #dol_h, #dol_plus, #dol_minus, #dol_start , #dol_time_text, #dol_time_text1, #dol_time_text2").hide();
+            });
+            //點擊custom_immersion
+            $("#custom_immersion").click(function() {
+                $("#mobility").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB.svg') }}");
+                $("#immersion").attr("src", "{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM.svg') }}");
+                $("#custom_immersion").attr("src" , "{{ url_for('static', filename='MODE_OPTIONS_OK/CUSTOM IMMERSION/萃取的單獨物件/BUTTON-CUSTIMM-ACTIVE.svg') }}")
+                $("#cavity").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY.svg') }}");
+                $("#heel_float").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT-ACTIVE.svg') }}");
+                $("#main_bed_container").css("background-image", "url('{{ url_for('static', filename='ZONES_OK/ZONE-CUSTIMM.svg') }}')");
+                $("#cavity").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY.svg') }}")
+                $("#heel_float").attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT.svg') }}") 
+
+                $("#pod1, #pod2, #pod3, #pod4, #pod5, #pod6, #pod7, #pod8, #pod9, #pod10, #pod11, #pod12").show();
+                $("#value_torso, #plus_torso, #minus_torso, #value_pelvis, #text_pelvis, #plus_pelvis, #minus_pelvis").show()
+                $("#value_legs, #text_legs, #plus_legs, #minus_legs, #value_heel, #text_heel, #plus_heel, #minus_heel").show()
+                $("#dol_white, #dol_time, #dol_h, #dol_plus, #dol_minus, #dol_start ,#dol_time_text, #dol_time_text1 , #dol_time_text2").show();
+                $("#reposition, #reposition_time, #reposition_h, #reposition_start").hide();
+
+                $("#cyl_value, #body_ball_value, #feet_ball_value").hide()
+                $("#mmHg_value, #text_mmHg").hide();
+                $("#immersion_value, #immersion_mmHg, #immersion_plus, #immersion_minus, #immersion_value_text").hide();
+            })
+
+            // 預設切換到 CAVITY 模式
+            let isCreateMode = false;
+            let selectedColor = ''; // 儲存選中的顏色
+
+            $("#cavity").click(function() {
+                isCreateMode = !isCreateMode;
+
+                if (isCreateMode) {
+                    $(this).attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CREATE-ON.svg') }}");
+                } else {
+                    $(this).attr("src", "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY.svg') }}");
+
+                    // 立即清除選取
+                    document.querySelectorAll('[id^="pod"]').forEach(function(pod) {
+                        pod.style.background = '';
+                        pod.classList.remove('selected');
+                    });
+                }
+            });
+
+            // 點擊顏色按鈕更新選擇顏色
+            document.querySelectorAll('.color_button button').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    // 取得按鈕上的顏色
+                    selectedColor = button.getAttribute('data-color');
+                });
+            });
+
+            // 點擊 pod 時改變背景顏色
+            document.querySelectorAll('[id^="pod"]').forEach(function(pod) {
+                pod.addEventListener('click', function() {
+                    if (isCreateMode) { 
+                        // 只有在 create 模式下才會改顏色
+                        if (pod.classList.contains('selected')) {
+                            pod.style.background = ''; // 移除背景顏色
+                            pod.classList.remove('selected');
+                        } else {
+                            pod.style.background = selectedColor; // 設置為選中的顏色
+                            pod.classList.add('selected');
+                        }
+                    }
+                });
+            });
+
+
+            
+        });
+
+    </script>
+    <script>
+        // 將 Flask 產生的圖片 URL 存成 JS 全域變數
+        const IMAGE_PATHS = {
+          mobility_active: "{{ url_for('static', filename='MODE_OPTIONS_OK/MOBILITY/萃取的單獨物件/BUTTON-MOB-ACTIVE.svg') }}",
+          immersion: "{{ url_for('static', filename='MODE_OPTIONS_OK/IMMERSION/萃取的單獨物件/BUTTON-IMM.svg') }}",
+          custom_immersion: "{{ url_for('static', filename='MODE_OPTIONS_OK/CUSTOM IMMERSION/萃取的單獨物件/BUTTON-CUSTIMM.svg') }}",
+          cavity: "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/CAVITY/萃取的單獨物件/BUTTON-CAVITY-UNAVAILABLE.svg') }}",
+          heel_float: "{{ url_for('static', filename='CAVITY+HEELFLOAT FUNCTIONS_OK/HEELFLOAT/萃取的單獨物件/BUTTON-HEELFLOAT-UNAVAILABLE.svg') }}",
+          background_zone: "{{ url_for('static', filename='ZONES_OK/ZONE-MOB.svg') }}"
+        };
+      </script>
+    {% endblock %}
+    {% endblock %}

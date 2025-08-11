@@ -1,0 +1,102 @@
+{
+  "mobility": 75,
+  "pressure_settings": {
+    "immersion": null,
+    "custom_A": 26,
+    "custom_B": 26,
+    "custom_C": 26,
+    "custom_D": 26
+  },
+  "zone_data": [
+    {
+      "mcu_id": 1,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 2,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 3,
+      "pressure": 0,
+      "iscavity": true,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 4,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 5,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 6,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 7,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 8,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 9,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 10,
+      "pressure": 0,
+      "iscavity": true,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 11,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 12,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 13,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 14,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    },
+    {
+      "mcu_id": 15,
+      "pressure": 75,
+      "iscavity": false,
+      "isheelfloat": false
+    }
+  ]
+}

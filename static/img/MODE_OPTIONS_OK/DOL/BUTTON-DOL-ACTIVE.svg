@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #333;
+        font-family: Gotham-Medium, Gotham;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke-width: .5px;
+      }
+
+      .cls-2, .cls-3 {
+        stroke: #b3b3b3;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-3 {
+        fill: #fff;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="BUTTON-DOL-ACTIVE">
+    <g id="Layer_82">
+      <g>
+        <line class="cls-2" x1="527.85" y1="102.82" x2="527.85" y2="24.36"/>
+        <line class="cls-2" x1="598.85" y1="24.36" x2="599.21" y2="102.82"/>
+        <g>
+          <path class="cls-3" d="M527.85-.31v24.67c0,6.72,5.45,12.17,12.17,12.17h46.65c6.72,0,12.17-5.45,12.17-12.17V-.31s-71,0-71,0Z"/>
+          <text class="cls-1" transform="translate(548.73 20.87)"><tspan x="0" y="0">DO-L</tspan></text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+# 忽略虛擬環境資料夾（Windows、Linux、Raspberry Pi）
+.venv/
+venv/
+gunicorn.log
+__pycache__
+.vscode
+nohup.out

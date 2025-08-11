@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="CELLS-BLANK">
+    <g>
+      <rect class="cls-1" x="149.41" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="124.06" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="98.71" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="73.37" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="48.02" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="22.67" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+      <rect class="cls-1" x="174.76" y="130.96" width="22.13" height="199.38" rx="10.89" ry="10.89"/>
+    </g>
+  </g>
+</svg>

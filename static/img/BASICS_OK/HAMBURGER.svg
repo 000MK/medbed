@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #e6e7e8;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g id="HAMBURGER">
+    <line class="cls-1" x1="577.67" y1="344.53" x2="594.58" y2="344.53"/>
+    <line class="cls-1" x1="577.67" y1="351.61" x2="594.58" y2="351.61"/>
+    <line class="cls-1" x1="577.67" y1="358.7" x2="594.58" y2="358.7"/>
+  </g>
+</svg>

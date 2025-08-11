@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #b3b3b3;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        stroke-width: .5px;
+      }
+    </style>
+  </defs>
+  <g id="CONTROLS">
+    <g id="Layer_79">
+      <g>
+        <line class="cls-1" x1="118.04" y1="92.85" x2="129.9" y2="92.85"/>
+        <path class="cls-2" d="M121.14,78.7h16.99v28.35h-28.35v-16.99c0-6.27,5.09-11.36,11.36-11.36Z" transform="translate(247.9 185.75) rotate(-180)"/>
+      </g>
+    </g>
+  </g>
+</svg>

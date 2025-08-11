@@ -1,0 +1,832 @@
+{% extends "base.html" %} {% block title %} Status {% endblock %} {% block style
+%}
+<style>
+    body {
+        background: radial-gradient(circle, rgb(75, 75, 203), rgb(4, 4, 48));
+        margin: 0;
+        padding: 0;
+        position: relative;
+    }
+
+    .container {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .upper_btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .btn {
+        height: 8rem;
+        width: 20%;
+        background-color: transparent;
+        border-radius: 28px;
+        gap: 40px;
+        color: white;
+        font-size: 30px;
+        margin-top: -18px;
+        padding-top: 16px;
+        border: 2px solid white;
+        font-weight: bold;
+    }
+
+    .btn:hover {
+        background-color: rgb(210, 210, 210);
+        color: rgb(19, 19, 110);
+    }
+
+    .mmHg_container {
+        position: absolute;
+        left: 260px;
+        top: 140px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .mmHg_unit {
+        font-size: 30px;
+    }
+
+    .mmHg_value {
+        font-size: 40px;
+    }
+
+    .comp_container {
+        position: absolute;
+        left: 70px;
+        bottom: 50px;
+        color: white;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .product_name {
+        font-size: 60px;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .product_name span {
+        line-height: 1;
+    }
+
+    .comp_name {
+        font-size: 20px;
+    }
+
+    .lock {
+        cursor: pointer;
+    }
+
+    .lock_container {
+        position: absolute;
+        bottom: 38px;
+        right: 160px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .lock {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        opacity: 0;
+    }
+
+    .lock_icon {
+        color: rgb(210, 210, 210);
+        font-size: 58px;
+    }
+
+    .main_bed_container {
+        width: 75%;
+        height: 56%;
+        border: 2px solid white;
+        border-radius: 20px 20px 0 20px;
+        position: absolute;
+        bottom: 160px;
+        left: 250px;
+        display: flex;
+    }
+
+    .part:not(:last-child) {
+        border-right: 2px solid white;
+    }
+
+    .head_part {
+        width: 38%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .cyl_value {
+        color: white;
+        font-size: 40px;
+        margin-top: 8px;
+    }
+
+    .cyl_group {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .human_body {
+        opacity: 0.3;
+        font-size: 800px;
+        color: rgb(210, 210, 210);
+        z-index: 9999;
+    }
+
+    .body_container {
+        position: absolute;
+        top: -90px;
+        left: 500px;
+        transform: rotate(270deg);
+    }
+
+    .cyl {
+        width: 60px;
+        height: 420px;
+        background-color: rgb(210, 210, 210);
+        border-radius: 50px;
+    }
+
+    .cyl:hover {
+        background-color: rgb(182, 182, 182);
+        cursor: pointer;
+    }
+
+    .body_part {
+        width: 38%;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        align-items: center;
+        justify-content: center;
+        padding-right: 12px;
+    }
+
+    .ball_row {
+        display: flex;
+        gap: 6px;
+    }
+
+    .ball_row_second {
+        display: flex;
+        gap: 6px;
+        margin-left: 18px;
+    }
+
+    .ball_set {
+        display: flex;
+        gap: 6px;
+    }
+
+    .ball {
+        width: 30px;
+        height: 30px;
+        background-color: rgb(210, 210, 210);
+        border-radius: 50%;
+    }
+
+    .ball:hover {
+        background-color: rgb(182, 182, 182);
+        cursor: pointer;
+    }
+
+    .ball_value_row {
+        gap: 24px;
+        display: flex;
+    }
+
+    .ball_value {
+        color: white;
+        font-size: 24px;
+    }
+
+    .feet_part {
+        width: 24%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ball_column_group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .feet_ball_group {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 30px;
+    }
+
+    .feet_ball_column {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .feet_ball_column_second {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 18px;
+    }
+
+    .feet_ball_set {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .feet_ball_value {
+        margin-bottom: 24px;
+        color: white;
+        font-size: 40px;
+    }
+
+    .cavity_line {
+        position: absolute;
+        background-color: rgb(210, 210, 210);
+        height: 100%;
+        width: 2px;
+        opacity: 0.2;
+        right: calc(100%/2.565)
+    }
+</style>
+{% endblock %} {% block content %}
+
+<div class="full-page container">
+    <div class="lock_container">
+        <input type="checkbox" id="lock" class="lock" />
+        <i class="bi bi-unlock-fill lock_icon"></i>
+    </div>
+    <div class="upper_btn">
+        <button class="btn btn-primary">mobility</button>
+        <button class="btn btn-primary">immersion</button>
+        <button class="btn btn-primary">custom immersion</button>
+        <button class="btn btn-primary">DO-L</button>
+    </div>
+    <div class="mmHg_container flex items-end gap-2">
+        <div class="mmHg_value">00</div>
+        <div class="text-md mmHg_unit">mmHg</div>
+    </div>
+    <div class="comp_container gap-2">
+        <div class="product_name">
+            <span class="">SENSOR</span>
+            <span class="font-bold">CELL</span>
+        </div>
+        <div class="text-md comp_name">by LeviSense Medical</div>
+    </div>
+    <div class="main_bed_container">
+        <div class="part head_part">
+            <div class="cyl_value">00.0</div>
+            <div class="cyl_group">
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+                <div class="cyl"></div>
+            </div>
+        </div>
+        <div class="part body_part">
+            <div class="cavity_line"></div>
+            <div class="ball_value_group">
+                <div class="ball_value_row">
+                    <div class="ball_value ball_value_a_front">00.0</div>
+                    <div class="ball_value ball_value_b_front">00.0</div>
+                    <div class="ball_value ball_value_c_front">00.0</div>
+                    <div class="ball_value ball_value_d_front">00.0</div>
+                    <div class="ball_value ball_value_e_front">00.0</div>
+                    <div class="ball_value ball_value_f_front">00.0</div>
+                </div>
+            </div>
+            <div class="body_ball_group">
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="ball_row_second">
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ball_value_group">
+                <div class="ball_value_row">
+                    <div class="ball_value ball_value_a_back">00.0</div>
+                    <div class="ball_value ball_value_b_back">00.0</div>
+                    <div class="ball_value ball_value_c_back">00.0</div>
+                    <div class="ball_value ball_value_d_back">00.0</div>
+                    <div class="ball_value ball_value_e_back">00.0</div>
+                    <div class="ball_value ball_value_f_back">00.0</div>
+                </div>
+            </div>
+        </div>
+        <div class="part feet_part">
+            <div class="feet_ball_value">00.0</div>
+            <div class="feet_ball_group">
+                <div class="feet_ball_column">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column_second">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column_second">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column_second">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+                <div class="feet_ball_column">
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                    <div class="feet_ball_set">
+                        <div class="ball"></div>
+                        <div class="ball"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cavity"></div>
+    <div class="heel_float"></div>
+    <!-- <div class="body_container">
+        <i class="bi bi-person-standing human_body"></i>
+    </div> -->
+</div>
+
+{% endblock %} {% block scripts %}
+<script>
+    $(document).ready(function () {
+        $("#lock").click(function () {
+            let lock = $("#lock").prop("checked");
+            console.log(lock);
+
+            if (lock) {
+                $(".lock_icon")
+                    .removeClass("bi-unlock-fill")
+                    .addClass("bi-lock-fill");
+            } else {
+                $(".lock_icon")
+                    .removeClass("bi-lock-fill")
+                    .addClass("bi-unlock-fill");
+            }
+        });
+    });
+</script>
+{% endblock %}

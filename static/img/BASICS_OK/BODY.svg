@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        isolation: isolate;
+      }
+
+      .cls-2 {
+        fill: none;
+        mix-blend-mode: screen;
+        opacity: .5;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <g class="cls-1">
+    <g id="WORKING_round_3">
+      <g id="BODY">
+        <path class="cls-2" d="M445.71,190.72h-213.17c-1.41,0-2.56-1.15-2.56-2.56v-8.43c0-5.35-4.33-7.25-9.68-7.25h-104.97c-14.04,0-25.42,8.95-25.42,22.99v70.48c0,14.04,11.38,25.42,25.42,25.42h104.97c5.35,0,9.68-4.33,9.68-9.68v-8.43c0-1.41,1.15-2.56,2.56-2.56h213.17c5.35,0,9.69-4.34,9.69-9.69v-60.59c0-5.35-4.34-9.69-9.69-9.69Z"/>
+        <circle class="cls-2" cx="54.07" cy="230.9" r="27.36"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="WORKING_round_3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 615 384.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#radial-gradient);
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="75.6" cy="81.55" fx="75.6" fy="81.55" r="233.4" gradientTransform="translate(193.42 77.27) scale(1.51 1.42)" gradientUnits="userSpaceOnUse">
+      <stop offset=".27" stop-color="#2b3f85"/>
+      <stop offset=".45" stop-color="#253676"/>
+      <stop offset=".79" stop-color="#152250"/>
+      <stop offset="1" stop-color="#0b1335"/>
+    </radialGradient>
+  </defs>
+  <rect id="BACKGROUND" class="cls-1" x="-.39" y=".19" width="615.85" height="385.03"/>
+</svg>

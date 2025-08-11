@@ -1,0 +1,650 @@
+{% extends "base.html" %} {% block title %} Status {% block style%}
+<style>
+  body {
+    background-image: url("{{ url_for('static', filename='img/BASICS_OK/BACKGROUND.svg') }}");
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+    user-select: none;
+  }
+
+  .upper_icon {
+    width: 100%;
+    max-width: 100%;
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: normal;
+    gap: 50px;
+    margin: -5px auto;
+    cursor: pointer;
+  }
+
+  .upper_icon img {
+    max-width: calc(25% - 10px);
+    display: flex;
+    justify-content: flex-start;
+    transform: scale(1);
+  }
+
+  #lock_time{
+    position: absolute;
+    bottom: 20%;
+    left: 20%;
+    padding: .8% .8%;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #333;
+    background-color: #f4f4f4;
+    border-radius: 4px;
+  }
+
+  .h3{
+    color: white;
+    font-family: Arial, sans-serif;
+    position: absolute;
+    bottom: 19.5%;
+    left: 5%;
+  }
+
+  .immersion_preset_frame img{
+    position: absolute;
+    left: -20.7%;
+    top: -64.5%;
+    transform: scale(0.145);
+  }
+
+  .immersion_preset_mmHg img{
+    position: absolute;
+    left: -18%;
+    top: -6.5%;
+    transform: scale(0.08);
+  }
+
+  .immersion_preset_text{
+    position: absolute;
+    left: 23%;
+    top: 10.5%;
+    color: white;
+    font-size: 44px;
+    font-weight: bold;
+  }
+
+  .immersion_preset_plus img{
+    position: absolute;
+    transform: scale(0.072);
+    left: -24.3%;
+    bottom: 13%;
+  }
+  
+  .immersion_preset_minus img{
+    transform: scale(0.072);
+    position: absolute;
+    left: -17.1%;
+    bottom: 13%;
+  }
+
+  .immersion_preset_confirm img{
+    position: absolute;
+    top: 5.8%;
+    left: -20.7%;
+    transform: scale(0.145);
+  }
+
+  .timer_preset_frame img{
+    position: absolute;
+    left: 0.2%;
+    top: -64.5%;
+    transform: scale(0.145);
+  }
+
+  /* 0 */
+  .timer_preset_text1{
+    position: absolute;
+    top: 11%;
+    left: 44.5%;
+    color: white;
+    font-size: 46px;
+    font-weight: bold;
+  }
+
+  /* h */
+  .timer_preset_h{
+    position: absolute;
+    top: 11.8%;
+    left: 47%;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+  }
+
+  /* : */
+  .timer_preset_text2{
+    position: absolute;
+    top: 11%;
+    left: 49.5%;
+    color: white;
+    font-size: 46px;
+    font-weight: bold;
+  }
+
+  /* 00 */
+  .timer_preset_text3{
+    position: absolute;
+    top: 11%;
+    left: 51%;
+    color: white;
+    font-size: 46px;
+    font-weight: bold;
+  }
+
+  .timer_preset_plus img{
+    position: absolute;
+    bottom: 12.9%;
+    left: -3.5%;
+    transform: scale(0.072);
+
+  }
+
+  .timer_preset_minus img{
+    position: absolute;
+    bottom: 17.5%;
+    left: 7.3%;
+    transform: scale(0.078);
+  }
+
+  .timer_preset_confirm img{
+    position: absolute;
+    top: 5.8%;
+    left: 0.2%;
+    transform: scale(0.145);
+  }
+
+  .setting_logo img{
+    position: absolute;
+    bottom: 2%;
+    left: -22%;
+    transform: scale(0.5);
+  }
+</style>
+{% endblock %} {% block content %}
+
+<div class="container">
+  <div class="upper_icon">
+    <img
+      id="alarm_reset"
+      src="{{ url_for('static', filename='img/SETTING_OK/alarm_reset.svg') }}"
+      alt=""
+      />
+    <img
+      id="immersion_preset"
+      src="{{ url_for('static', filename='img/SETTING_OK/immersion_preset.svg') }}"
+      alt=""
+    />
+    <img
+      id="timer_preset"
+      src="{{ url_for('static', filename='img/SETTING_OK/timer_preset.svg') }}"
+      alt=""
+    />
+    <img
+      id="dim_screen"
+      src="{{ url_for('static', filename='img/SETTING_OK/dim_screen.svg') }}"
+      alt=""
+    />
+    <img
+      id="about"
+      src="{{ url_for('static', filename='img/SETTING_OK/about.svg') }}"
+      alt=""
+    />
+  </div>
+
+  <div class="immersion_preset_frame">
+    <img 
+      id="immersion_preset_frame"
+      src="{{ url_for('static', filename='img/SETTING_OK/outer_frame.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="immersion_preset_text">
+    <span id="immersion_preset_text">
+      00
+    </span>
+  </div>
+
+  <div class="immersion_preset_mmHg">
+    <img 
+      id="immersion_preset_mmHg"
+      src="{{ url_for('static', filename='img/SETTING_OK/mmHg.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="immersion_preset_plus">
+    <img 
+      id="immersion_preset_plus"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_plus.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="immersion_preset_minus">
+    <img 
+      id="immersion_preset_minus"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_minus.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="immersion_preset_confirm">
+    <img 
+      id="immersion_preset_confirm"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_confirm.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="timer_preset_frame">
+    <img 
+      id="timer_preset_frame"
+      src="{{ url_for('static', filename='img/SETTING_OK/outer_frame.svg') }}" 
+      alt="">
+  </div>
+
+  <div class="timer_preset_text1">
+    <span id="timer_preset_text1"> 0 </span>
+  </div>
+
+  <div class="timer_preset_h">
+    <span id="timer_preset_h"> h </span>
+  </div>
+
+  <div class="timer_preset_text2">
+    <span id="timer_preset_text2"> : </span>
+  </div>
+
+  <div class="timer_preset_text3">
+    <span id="timer_preset_text3"> 00 </span>
+  </div>
+
+  <div class="timer_preset_plus">
+    <img 
+      id="timer_preset_plus"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_plus.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="timer_preset_minus">
+    <img 
+      id="timer_preset_minus"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_minus.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="timer_preset_confirm">
+    <img 
+      id="timer_preset_confirm"
+      src="{{ url_for('static', filename='img/SETTING_OK/button_confirm.svg') }}" 
+      alt=""
+    />
+  </div>
+
+  <div class="setting_logo">
+    <img 
+    id="setting_logo"
+    src="{{ url_for('static', filename='img/SETTING_OK/LOGO.svg') }}" 
+    alt=""
+  />
+  </div>
+
+  <div class="h3">設定長按時間 :</div>
+  <select id="lock_time">
+    <option value="3" selected>3 秒</option>
+    <option value="5">5 秒</option>
+    <option value="7">7 秒</option>
+    <option value="9">9 秒</option>
+  </select>
+  
+</div>
+
+{% endblock %} {% block scripts %}
+<script>
+
+$(document).ready(function () {
+  const IMAGE_PATHS = {
+    alarm_reset_inactive : "/static/img/SETTING_OK/alarm_reset.svg", 
+    alarm_reset_active : "/static/img/SETTING_OK/alarm_reset_white.svg", 
+    immersion_preset_inactive : "/static/img/SETTING_OK/immersion_preset.svg", 
+    immersion_preset_active : "/static/img/SETTING_OK/immersion_preset_white.svg", 
+    timer_preset_inactive : "/static/img/SETTING_OK/timer_preset.svg", 
+    timer_preset_active :  "/static/img/SETTING_OK/timer_preset_white.svg",
+    dim_screen_inactive : "/static/img/SETTING_OK/dim_screen.svg",
+    dim_screen_active : "/static/img/SETTING_OK/dim_screen_white.svg",
+    about_inactive : "/static/img/SETTING_OK/about.svg",
+    about_active : "/static/img/SETTING_OK/about_white.svg",
+    immersion_confirm_inavtive: "/static/img/SETTING_OK/button_confirm.svg",
+    immersion_confirm_avtive: "/static/img/SETTING_OK/confirm_white.svg",
+    timer_confirm_inavtive: "/static/img/SETTING_OK/button_confirm.svg",
+    timer_confirm_avtive: "/static/img/SETTING_OK/confirm_white.svg",
+  };
+  
+  // 預設選中 localStorage 中的值
+  const saved = localStorage.getItem("lock_time_setting") || "3";
+  $("#lock_time").val(saved);
+
+  //預設隱藏
+  $(
+    "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+    ).hide();
+  $(
+    "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+    ).hide();
+
+  // 當使用者改變選項時儲存至 localStorage
+  $("#lock_time").on("change", function () {
+    const selected = $(this).val();
+    localStorage.setItem("lock_time_setting", selected);
+    alert(`長按解鎖時間已設定為 ${selected} 秒`);
+  });
+
+  //點擊alarm_reset
+  $("#alarm_reset").click(function() {
+    $(this).attr("src" , IMAGE_PATHS.alarm_reset_active);
+
+    $("#immersion_preset").attr("src", IMAGE_PATHS.immersion_preset_inactive);
+    $("#timer_preset").attr("src", IMAGE_PATHS.timer_preset_inactive);
+    $("#dim_screen").attr("src", IMAGE_PATHS.dim_screen_inactive);
+    $("#about").attr("src", IMAGE_PATHS.about_inactive);
+
+    $(
+      "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+      ).hide();
+    $(
+      "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h  , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_mmHg , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+      ).hide();
+  });
+
+  //點擊immersion_preset
+  $("#immersion_preset").click(function(){
+    $(this).attr("src", IMAGE_PATHS.immersion_preset_active);
+
+    $("#alarm_reset").attr("src", IMAGE_PATHS.alarm_reset_inactive);
+    $("#timer_preset").attr("src", IMAGE_PATHS.timer_preset_inactive);
+    $("#dim_screen").attr("src", IMAGE_PATHS.dim_screen_inactive);
+    $("#about").attr("src", IMAGE_PATHS.about_inactive);
+
+    $(
+      "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+      ).show();
+    $(
+      "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_mmHg , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+      ).hide();
+
+    //immersion_preset +/-
+    let immersionTimeoutID;
+    let immersionIntervalID;
+
+    // 發送壓力更新請求到後端
+    function sendPresetUpdate(newValue) {
+      var data = {
+        pressure: newValue,
+        set_default: true  // ✅ 加上這行就會更新 immersion_default
+      };
+      
+      $.ajax({
+        url: "/api/immersion", // API 端點
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(data),
+        success: function (response) {
+          console.log("壓力更新成功，新值：", newValue, "response:", response);
+          get_zone_data(); // 更新區域數據
+        },
+        error: function (xhr, status, error) {
+          console.error("壓力更新失敗", error);
+          alert("壓力更新失敗: " + error);
+        },
+      });
+    }
+
+
+    // 更新顯示的預設值
+    function updatePresetValue(diff) {
+      let currentValue = parseInt($("#immersion_preset_text").text());
+      let newValue = currentValue + diff; 
+      
+      if (newValue < 0 || newValue > 80) return;
+
+      $("#immersion_preset_text").text(pad(newValue));
+
+      sendPresetUpdate(newValue, false);  // setting 頁，會設成 default
+
+    }
+
+    function ImmersionPresetPlusButton(selector, diff, borderRadius) {
+      $(selector).off("mousedown mouseup mouseleave touchstart touchend");
+      $(selector).on("mousedown touchstart", function (e) {
+        e.preventDefault();
+
+        $(this).css({
+          "background-color": "white",
+          [borderRadius]: "34%", 
+          "transition": "background-color 0.3s ease",
+
+        });
+
+        updatePresetValue(diff);
+
+        immersionTimeoutID = setTimeout(() => {
+          immersionIntervalID = setInterval(() => {
+            updatePresetValue(diff);
+          }, 200);
+        }, 300);
+      });
+
+      $(selector).on("mouseup mouseleave touchend", function () {
+        clearTimeout(immersionTimeoutID);
+        clearInterval(immersionIntervalID);
+        $(this).css({
+          "background-color": "", 
+          [borderRadius]: "34%",  
+        });
+      });
+    }
+
+    let immersionvalue = 26;
+    $("#immersion_preset_text").text(pad(immersionvalue));
+    sendPresetUpdate(immersionvalue)
+
+    ImmersionPresetPlusButton("#immersion_preset_plus", 2, "border-bottom-left-radius");
+
+    ImmersionPresetPlusButton("#immersion_preset_minus", -2, "border-bottom-right-radius");
+  });
+
+  //點擊timer_preset
+  $("#timer_preset").click(function(){
+    $(this).attr("src", IMAGE_PATHS.timer_preset_active);
+
+    $("#alarm_reset").attr("src", IMAGE_PATHS.alarm_reset_inactive);
+    $("#immersion_preset").attr("src", IMAGE_PATHS.immersion_preset_inactive);
+    $("#dim_screen").attr("src", IMAGE_PATHS.dim_screen_inactive);
+    $("#about").attr("src", IMAGE_PATHS.about_inactive);
+
+    $(
+      "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+      ).hide();
+    $(
+      "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_mmHg , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+      ).show();
+
+      let timerTimeoutID;
+      let timerIntervalID;
+      
+      // 加減分鐘數（自動換算小時與分鐘）
+      function updateTimerValue(diffMinutes) {
+        let hours = parseInt($("#timer_preset_text1").text());
+        let minutes = parseInt($("#timer_preset_text3").text());
+      
+        let totalMinutes = hours * 60 + minutes + diffMinutes;
+      
+        if (totalMinutes < 0) totalMinutes = 0;
+        if (totalMinutes > 1439) totalMinutes = 1439; // 上限：23:59
+      
+        let newHours = Math.floor(totalMinutes / 60);
+        let newMinutes = totalMinutes % 60;
+      
+        $("#timer_preset_text1").text(newHours);
+        $("#timer_preset_text3").text(newMinutes.toString().padStart(2, "0"));
+      }
+      
+      // 有樣式變化的加減按鈕
+      function TimerPresetButtonWithStyle(selector, diff, borderRadius) {
+        $(selector).off("mousedown mouseup mouseleave touchstart touchend");
+        $(selector).on("mousedown touchstart", function (e) {
+          e.preventDefault();
+      
+          // 背景變化 + 圓角
+          $(this).css({
+            "background-color": "white",
+            [borderRadius]: "34%",
+            "transition": "background-color 0.3s ease"
+          });
+      
+          // 短按立即更新
+          updateTimerValue(diff);
+      
+          // 長按處理
+          timerTimeoutID = setTimeout(() => {
+            timerIntervalID = setInterval(() => {
+              updateTimerValue(diff);
+            }, 200);
+          }, 300);
+        });
+      
+        $(selector).on("mouseup mouseleave touchend", function () {
+          clearTimeout(timerTimeoutID);
+          clearInterval(timerIntervalID);
+          $(this).css({
+            "background-color": "",
+            [borderRadius]: "34%",
+          });
+        });
+      }
+      
+      // 呼叫：設定加減按鈕行為與樣式
+      TimerPresetButtonWithStyle("#timer_preset_plus", 1, "border-bottom-left-radius");
+      TimerPresetButtonWithStyle("#timer_preset_minus", -1, "border-bottom-right-radius");
+      
+  });
+
+  $("#dim_screen").click(function(){
+    $(this).attr("src" , IMAGE_PATHS.dim_screen_active);
+
+    $("#alarm_reset").attr("src", IMAGE_PATHS.alarm_reset_inactive);
+    $("#immersion_preset").attr("src", IMAGE_PATHS.immersion_preset_inactive);
+    $("#timer_preset").attr("src", IMAGE_PATHS.timer_preset_inactive);
+    $("#about").attr("src", IMAGE_PATHS.about_inactive);
+
+    $(
+      "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+      ).hide();
+    $(
+      "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_mmHg , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+      ).hide();  
+  });
+
+  $("#about").click(function(){
+    $(this).attr("src" , IMAGE_PATHS.about_active);
+
+    $("#alarm_reset").attr("src", IMAGE_PATHS.alarm_reset_inactive);
+    $("#immersion_preset").attr("src", IMAGE_PATHS.immersion_preset_inactive);
+    $("#timer_preset").attr("src", IMAGE_PATHS.timer_preset_inactive);
+    $("#dim_screen").attr("src", IMAGE_PATHS.dim_screen_inactive);
+
+    $(
+      "#immersion_preset_frame , #immersion_preset_text , #immersion_preset_mmHg , #immersion_preset_plus , #immersion_preset_minus , #immersion_preset_confirm"
+      ).hide();
+    $(
+      "#timer_preset_frame , #timer_preset_text1 , #timer_preset_h , #timer_preset_text2 , #timer_preset_text3 , #timer_preset_mmHg , #timer_preset_plus , #timer_preset_minus , #timer_preset_confirm"
+      ).hide();  
+  });
+
+  $("#immersion_preset_confirm").off("click").on("click", function () {
+    const $btn = $(this);
+  
+    // 閃白動畫
+    $btn.css({
+      "background-color": "white",
+      "border-bottom-left-radius": "165px",
+      "border-bottom-right-radius": "165px",
+      "transition": "background-color 0.3s ease-in"
+    });
+  
+    setTimeout(() => {
+      $btn.css({
+        "background-color": "",
+        "border-bottom-left-radius": "165px",
+        "border-bottom-right-radius": "165px"
+      });
+  
+      // 動畫結束後送出請求
+      const pressure = parseInt($("#immersion_preset_text").text());
+      $.ajax({
+        url: "/api/immersion",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({ pressure: pressure }),
+        success: function (response) {
+          console.log("壓力已傳送至後端:", response);
+          window.location.href = "/"; // 返回首頁
+        },
+        error: function (xhr, status, error) {
+          alert("傳送失敗：" + error);
+        }
+      });
+    }, 200); // 等閃白結束再送出
+  });
+  
+
+  $("#timer_preset_confirm").click(function() {
+    const $this = $(this);
+    $this.attr("src", IMAGE_PATHS.timer_confirm_avtive);
+    setTimeout(function() {
+      $this.attr("src", IMAGE_PATHS.timer_confirm_inavtive); 
+    }, 120);
+  }); 
+
+  function timerconfirmColor(selector) {
+    $(selector).off("mousedown touchstart").on("mousedown touchstart", function (e) {
+      e.preventDefault();
+  
+      const $btn = $(this);
+  
+      $btn.css({
+        "background-color": "white",
+        "border-bottom-left-radius": "165px",
+        "border-bottom-right-radius": "165px",
+        "transition": "background-color 0.3s ease-in"
+      });
+  
+      setTimeout(() => {
+        $btn.css({
+          "background-color": "",
+          "border-bottom-left-radius": "165px",
+          "border-bottom-right-radius": "165px"
+        });
+      }, 200);
+    });
+  }
+  // 呼叫
+  timerconfirmColor("#timer_preset_confirm");
+});
+</script>
+{% endblock %} {% endblock %}
